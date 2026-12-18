@@ -51,7 +51,9 @@ Sufni simulates the change in angle through the stroke, converts the rotary read
 
 ## Save and verify
 
-Click **Save** at the bottom. **Roughness Labels** and **Steepness Labels** on a saved setup describe terrain and are optional. Return to the import tab. With the board recognized, you should see **process selected**.
+Click **Save** at the bottom. Return to the import tab. With the board recognized, you should see **process selected**.
+
+**Roughness Labels** and **Steepness Labels** appear on a saved setup. Both are optional. After recording a ride, you can [label terrain you know](https://github.com/MoridinBG/Sufni.app/wiki/Sections-and-terrain#label-roughness-and-steepness) and [review the labels and sensor distances here](https://github.com/MoridinBG/Sufni.app/wiki/Sections-and-terrain#review-or-correct-labels).
 
 Use [a short recording](https://github.com/MoridinBG/Sufni.app/wiki/Your-first-recording#make-a-recognizable-test) or [Live](https://github.com/MoridinBG/Sufni.app/wiki/Live-telemetry) to check extension, direction and scale. Compare a known fork movement with the projected vertical travel. A rear reading should follow wheel movement through the linkage. Repeated flat sections at exactly zero or maximum deserve a check because Sufni clamps travel to the bike's limits.
 

@@ -28,8 +28,9 @@ A point at 100 mm can be a short movement from 90 to 100 mm or a long movement f
 | Scroll the wheel over the plot | Zoom time around the pointer. Hold **Alt** for finer zoom. Drag to pan. |
 | Scroll over the margin, or use **Ctrl + wheel** in the signal rows | Scroll through the rows without changing the time scale. |
 | Double-click a plot | Enlarge it while keeping the current view. |
-| **Shift + drag** across the desired seconds | Select an analysis range across the rows. [Compare sections](https://github.com/MoridinBG/Sufni.app/wiki/Sections-and-terrain) explains how to keep it. |
+| **Shift + drag** across the desired seconds | Select an analysis range across the rows. [Save it as a segment](https://github.com/MoridinBG/Sufni.app/wiki/Sections-and-terrain#save-and-reopen-a-segment) to return to it later. |
 | Right-click inside a trace | Open the available **Analysis**, **Sync**, **Terrain** or **Trim** actions. On touch, long-press. |
+| Right-click inside a shaded range | Choose **Analysis → Save current selection** or open **Terrain** to [label roughness and steepness](https://github.com/MoridinBG/Sufni.app/wiki/Sections-and-terrain#label-roughness-and-steepness). |
 
 **Zoom changes what you see. Selecting a range changes what Sufni calculates.** If the numbers below the traces still describe the whole ride, look for the shaded selection. A plain click on the plot can clear it.
 

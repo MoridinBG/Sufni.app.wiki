@@ -14,6 +14,8 @@
 - [Read the signals](https://github.com/MoridinBG/Sufni.app/wiki/Read-the-signals)
 - [GPS and video](https://github.com/MoridinBG/Sufni.app/wiki/GPS-and-video)
 - [Sections and terrain](https://github.com/MoridinBG/Sufni.app/wiki/Sections-and-terrain)
+  - [Saved segments](https://github.com/MoridinBG/Sufni.app/wiki/Sections-and-terrain#save-and-reopen-a-segment)
+  - [Terrain labels](https://github.com/MoridinBG/Sufni.app/wiki/Sections-and-terrain#label-roughness-and-steepness)
 
 **Understand the results**
 
