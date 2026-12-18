@@ -1,6 +1,8 @@
 # Read the signals
 
-Open a ride in **Sessions**. Start in the rows above the analysis tabs. Those rows answer **what happened, and when?** The charts below answer questions about the selected part of the ride, such as how often the fork used its last few millimetres.
+Sufni checks sensor readings during import. When you open a ride in **Sessions**, you may see a dialog titled **Some readings look wrong**. If it appears, [review the sensor warnings](https://github.com/MoridinBG/Sufni.app/wiki/Read-the-signals#check-questionable-readings) before interpreting the plots.
+
+Start in the rows above the analysis tabs. Those rows answer **what happened, and when?** The charts below answer questions about the selected part of the ride, such as how often the fork used its last few millimetres.
 
 The recording contains sensor counts. The traces show individual signals in useful units after calibration and processing. Even with display smoothing off, travel is converted to wheel movement and velocity is calculated from it. Use [Live](https://github.com/MoridinBG/Sufni.app/wiki/Live-telemetry) to check the latest readings. Live shows raw travel counts when it has no usable calibration.
 
@@ -45,20 +47,63 @@ An **air** label marks estimated airtime. Sufni looks for a short period near fu
 
 ## Check questionable readings
 
-![A later section of MSM with the rear against the travel limits and sharp velocity spikes](https://raw.githubusercontent.com/wiki/MoridinBG/Sufni.app/images/sensor-check.png)
+During import, Sufni checks each session for signs of a sensor problem. For example, a travel sensor might report values outside its calibrated range or stay frozen while the other end of the bike moves.
 
-1. In this later section the rear spends time right at the upper limit.
-2. It then crosses much of the available range repeatedly. Compare the movement with the fork and any video.
-3. The velocity row shows abrupt spikes at the same times. A large number in a summary is a reason to inspect these seconds before drawing a conclusion about damping.
+When you open a flagged session, the **Some readings look wrong** dialog lists the affected sensors, what Sufni detected and when it happened. Here’s what Sufni found on the **MSM** descent.
 
-If **Some readings look wrong** appears, review the sensor and affected times. **Not now** lets you inspect the ride and decide when you reopen it. **Keep** uses those readings and dismisses that finding. **Drop** excludes them and recalculates the session. **You cannot undo Drop in the app.** Missing samples such as a lost GPS fix may only have a notice.
+![Some readings look wrong on the MSM ride, showing shock travel and fork IMU warnings and the Not now, Keep and Drop controls](https://raw.githubusercontent.com/wiki/MoridinBG/Sufni.app/images/sensor-findings.png)
+
+1. **Shock travel** went out of range for a total of **2 min 44 s** across several intervals between **2:50** and **5:50**. It also froze for four seconds at **3:19**. Hover over the description to see the individual intervals.
+2. **Fork IMU** read zero for the whole ride. This warning concerns the motion sensor. The fork travel sensor still recorded movement.
+3. **Not now** lets you inspect the plots with the readings still included. Close and reopen the session to decide later.
+4. **Keep** includes the readings in that row in the analysis. Sufni won’t ask about them again.
+5. **Drop** excludes that sensor’s readings for all the intervals listed in the row and recalculates the session. **You cannot undo Drop in the app.**
+
+Missing data, such as a lost GPS fix, appears as a notice without **Drop** or **Keep**. There are no readings to exclude during that gap.
+
+### What the plots look like before you drop readings
+
+The first shock warning starts at **2:50** in the dialog. That’s **170 s** on the plots. Here are the next few seconds with the questionable readings still included.
+
+![Rear travel stuck at zero and then jumping across the travel range, with corresponding spikes in velocity](https://raw.githubusercontent.com/wiki/MoridinBG/Sufni.app/images/sensor-check.png)
+
+1. From about **173 to 175 s**, the green rear **Travel** trace stays at **0 mm** along the top of the plot while the blue fork trace keeps moving.
+2. Around **175 s**, the rear trace begins jumping between full extension and nearly full compression.
+3. **Velocity** shows sharp spikes at the same times. Sufni calculates speed from changes in travel, so a sudden jump in the sensor reading can look like an exceptionally fast stroke.
+
+Compare the flagged times with the other sensors and any video. If those jumps came from the sensor, leaving them in can distort the stroke counts and damping charts. After **Drop**, the affected travel trace has gaps where Sufni excluded the readings.
 
 ## Change the display or the calculation
 
+In **Preferences**, choose **Smoothing** to make a trace easier to read. **Velocity filter** changes the numbers Sufni uses for analysis.
+
 ![Preferences with per-row smoothing and the processing velocity filter](https://raw.githubusercontent.com/wiki/MoridinBG/Sufni.app/images/smoothing.png)
 
-1. **Preferences → Signals → Smoothing** changes the drawing on this device. **Off** preserves fine detail, **Light** reduces jitter, and **Strong** softens fast movements. These choices leave analysis unchanged.
-2. **Processing → Velocity filter** changes the velocity calculation for the session. The default is **25 ms**. Zero disables the filter. A larger window smooths short peaks and can affect which strokes Sufni detects. Releasing the slider commits the change. Compare runs with the same window.
+1. **Signals → Smoothing** is visual only. **Off**, **Light** and **Strong** control how much detail you see in each row on this device. A peak may look smaller with **Strong**, but its value in the analysis stays the same.
+2. **Processing → Velocity filter** sets how much time around each travel reading Sufni uses to estimate suspension velocity. Releasing the slider saves the setting for this session and recalculates the analysis. The original recording stays intact.
+
+### How the velocity filter works
+
+Suspension velocity is how quickly travel changes. Even a tiny change in position can look like a high speed if it happens between two closely spaced samples. The filter fits a smooth curve through nearby travel readings and uses its slope to estimate velocity at each instant.
+
+- **0 ms (No filter)** uses the change between neighboring readings directly. Small fluctuations in the sensor signal are more apparent.
+- **25 ms** is the default. Sufni converts the time window to an odd number of samples so the reading being evaluated sits in the middle. At this ride’s recording rate of 240 Hz, that gives seven samples.
+- **A wider window** reduces rapid fluctuations but can also soften real, short impacts. Closely spaced movements may merge into a single stroke.
+
+Sufni uses changes in the sign of velocity to find where compression ends and rebound begins. Changing the filter can therefore change the number of strokes, their peak speeds, the damping percentages and the suggestions in **Insights**.
+
+### Same ride, different results
+
+Here’s the same **100–160 s** section of MSM recalculated with four filter settings. **Comp 95th** in [Insights](https://github.com/MoridinBG/Sufni.app/wiki/Insights-and-bike-response) is the speed at or below which 95% of the fork’s compression peaks fall.
+
+| Velocity filter | Fork compressions detected | Fork Comp 95th |
+| --- | ---: | ---: |
+| No filter | 448 | 3,681 mm/s |
+| 25 ms | 448 | 3,571 mm/s |
+| 50 ms | 431 | 3,233 mm/s |
+| 100 ms | 361 | 2,149 mm/s |
+
+The fork made the same movements in every row. At 50 ms, Sufni counted 17 fewer compressions than at 25 ms. **Use the same velocity filter when comparing runs** so a processing change doesn’t look like a change in suspension behavior.
 
 ## Leave yourself a useful record
 

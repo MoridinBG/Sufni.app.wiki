@@ -36,7 +36,11 @@ For local trash, the source must have a `trash` directory. Both lower- and upper
 
 ## Verify the import
 
-Go to **Sessions**. Look under the recording date and open the ride. Sufni shows local time. If a local file lacks a readable start time or the DAQ clock was zero, its last write time supplies the date. A copied file can therefore appear under an unexpected day and miss a GPS track or video.
+Sufni checks each session for questionable sensor readings during import. A file can import successfully even if a sensor stopped responding partway through the ride.
+
+Go to **Sessions** and open the ride. If Sufni found a problem, the **Some readings look wrong** dialog shows which sensor and times to check. If you’re unsure, choose **Not now** and [inspect the flagged readings on the plots](https://github.com/MoridinBG/Sufni.app/wiki/Read-the-signals#check-questionable-readings) before deciding what to exclude.
+
+Sessions are listed by recording date in local time. If a local file lacks a readable start time or the DAQ clock was zero, its last write time supplies the date. A copied file can therefore appear under an unexpected day and miss a GPS track or video.
 
 | Symptom | What to do |
 | --- | --- |
