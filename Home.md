@@ -1,29 +1,39 @@
 # Sufni Suspension Telemetry
 
-Start with a short recording. Compress the fork twice, pause, then compress the rear suspension if you have a shock sensor. When you can find those movements in Sufni, you have a useful check on your wiring, bike geometry and sensor calibration before you go looking for answers on the trail.
+Sufni is an open-source project for mountain bikers who want to understand how their suspension behaves on the trail. It combines a recorder you can build yourself with a [desktop and mobile app](https://github.com/MoridinBG/Sufni.app). Together they help you connect what you felt on the bike with what the fork and rear suspension did at that moment.
 
-**New to the system?** [Install Sufni](https://github.com/MoridinBG/Sufni.app/wiki/Install-Sufni) and follow [Your first recording](https://github.com/MoridinBG/Sufni.app/wiki/Your-first-recording). If you already have files, keep the `BOARDID` file with them and [start with the bike](https://github.com/MoridinBG/Sufni.app/wiki/Bike-geometry).
+## Why measure suspension movement?
 
-## Find your way around a ride
+Imagine the fork feels smooth over the first few braking bumps but harsh by the last one. At the bottom of the trail, the rubber ring on the fork shows that you used almost all your travel. Was that on the braking bumps, or on a drop much earlier in the run?
 
-![The MSM ride in the desktop workspace with the session list, signals, map, analysis and notes marked](https://raw.githubusercontent.com/wiki/MoridinBG/Sufni.app/images/workspace.png)
+**Suspension telemetry** records how the suspension moves over time. You can see how far the fork compresses on each bump and how quickly it extends again on rebound. If the fork has too little time to extend between hits, it starts each one deeper in its travel. This is called **packing**. It leaves less travel to absorb the last few bumps.
 
-1. **Sessions** lists recordings by date. This example uses the 5 min 49 s **MSM** run on 14 June. The name alone would pick out several runs.
-2. **Signals** show what happened over time. [Follow one compression and rebound](https://github.com/MoridinBG/Sufni.app/wiki/Read-the-signals) and select the section that interests you.
-3. **Map and video** help identify which corner, landing or braking zone you are looking at. [Attach and align GPS and video](https://github.com/MoridinBG/Sufni.app/wiki/GPS-and-video).
-4. **Analysis** summarizes the selected riding. [Read the travel, stroke and damping charts](https://github.com/MoridinBG/Sufni.app/wiki/Suspension-analysis), then [compare the two ends of the bike](https://github.com/MoridinBG/Sufni.app/wiki/Position-and-balance).
-5. **Notes** holds the settings you rode. **Preferences** controls how you see the traces and how velocity is calculated.
+## How Sufni works
 
-## What are you trying to do?
+A small recorder built around a Raspberry Pi Pico collects readings from sensors on the bike that measure distance or rotation. You can start with just a fork sensor. Adding a rear sensor lets you see how the two ends of the bike work together.
 
-| I want to… | Open |
+The app uses your bike’s geometry and sensor measurements to calculate how far and how fast each wheel moves relative to the frame. That matters especially at the rear, where a few millimetres of shock movement can translate into much more wheel travel. Sufni accounts for how that relationship changes as the suspension compresses.
+
+You can transfer recordings over Wi-Fi or USB, review a run on your phone at the trailhead and sync it to your computer for a closer look. GPS and video are optional.
+
+## Did a change help?
+
+Suppose you changed the rebound setting and the next run felt smoother. Did the fork extend farther between bumps, or did you enter that section more slowly? Sufni can use GPS to match the same stretch of trail across runs so you can compare both suspension movement and riding speed.
+
+![A recorded descent in Sufni with the ride list, suspension movement, route, analysis and notes marked](https://raw.githubusercontent.com/wiki/MoridinBG/Sufni.app/images/workspace.png)
+
+1. **Sessions** lists the runs you can [compare on the same trail](https://github.com/MoridinBG/Sufni.app/wiki/Sections-and-terrain#compare-runs-on-the-same-trail).
+2. **Signals** show [how the suspension moved](https://github.com/MoridinBG/Sufni.app/wiki/Read-the-signals) from one impact to the next.
+3. **[GPS and video](https://github.com/MoridinBG/Sufni.app/wiki/GPS-and-video)** help you find the braking bumps and check your speed and line.
+4. **Analysis** shows [how much travel you used](https://github.com/MoridinBG/Sufni.app/wiki/Suspension-analysis) and [how the front and rear responded](https://github.com/MoridinBG/Sufni.app/wiki/Position-and-balance).
+5. In **Notes**, you can save the settings you rode and how the bike felt alongside the recording.
+
+## Where to start
+
+| I want to… | Start here |
 | --- | --- |
+| Get Sufni running | [Install on macOS or Windows](https://github.com/MoridinBG/Sufni.app/wiki/Install-Sufni) · [Hardware and your first recording](https://github.com/MoridinBG/Sufni.app/wiki/Your-first-recording) |
 | Work out which measurements I need | [Bike geometry](https://github.com/MoridinBG/Sufni.app/wiki/Bike-geometry) · [Build a linkage](https://github.com/MoridinBG/Sufni.app/wiki/Build-a-linkage) |
-| Connect a board to a bike and scale the sensors | [Sensor calibration](https://github.com/MoridinBG/Sufni.app/wiki/Sensor-calibration) |
-| Read an SD card, a folder or a Wi-Fi DAQ | [Import recordings](https://github.com/MoridinBG/Sufni.app/wiki/Import-recordings) |
-| Compare the same stretch across runs | [Sections and terrain](https://github.com/MoridinBG/Sufni.app/wiki/Sections-and-terrain) |
-| Understand a suggestion or compare this ride with my usual | [Insights and bike response](https://github.com/MoridinBG/Sufni.app/wiki/Insights-and-bike-response) |
-| Watch the sensors and record to the app | [Live telemetry](https://github.com/MoridinBG/Sufni.app/wiki/Live-telemetry) |
-| Review on a phone and transfer the ride to a computer | [Mobile sync](https://github.com/MoridinBG/Sufni.app/wiki/Mobile-sync) |
-
-The numbered markers correspond to the list under each picture. Open an image to see the plot labels at full size. The examples use the desktop **Workspace** layout, real rides and a sample board ID. Decimal commas in the pictures come from the computer's regional settings. The example sensor measurements belong to that installation.
+| Connect my recorder and bring in rides | [Sensor calibration](https://github.com/MoridinBG/Sufni.app/wiki/Sensor-calibration) · [Import recordings](https://github.com/MoridinBG/Sufni.app/wiki/Import-recordings) |
+| Understand a ride and decide what to try next | [Sections and terrain](https://github.com/MoridinBG/Sufni.app/wiki/Sections-and-terrain) · [Insights and bike response](https://github.com/MoridinBG/Sufni.app/wiki/Insights-and-bike-response) |
+| Stream readings or move rides between devices | [Live telemetry](https://github.com/MoridinBG/Sufni.app/wiki/Live-telemetry) · [Mobile sync](https://github.com/MoridinBG/Sufni.app/wiki/Mobile-sync) |
