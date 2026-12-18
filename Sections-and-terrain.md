@@ -13,7 +13,21 @@ A whole ride mixes stops, climbs, jumps and braking bumps. Pick a stretch that a
 
 A range must last at least 0.1 s. Use a longer stretch with several similar events for comparisons. Sufni assigns a stroke to a selection by the time the stroke starts. Moving a boundary across that start can change a count even if most of the movement stays visible.
 
-**Trim** changes the saved session window. **Trim from beginning** removes the part before the clicked point, **Trim until end** removes the part after it and **Undo trim** reverses the last trim. **Split here** creates two session windows over the same source. Use an analysis range when you only want to inspect a section.
+## Trim or split a session
+
+**Trimming and splitting are non-destructive.** Sufni keeps the original recording intact. A trim saves a new start or end for the current session. When you reopen it, the plots and analysis cover the part you kept.
+
+Right-click a signal where you want to make the cut and open **Trim**. On a touch screen, long-press. Sufni uses the point you clicked, even if a range is shaded.
+
+| Command | What happens if you click at 100 s on the MSM ride above |
+| --- | --- |
+| **Trim from beginning** | The session starts at the clicked point. The clock restarts at **0 s**, so the original **160 s** mark now reads **60 s**. |
+| **Trim until end** | The session keeps the first 100 seconds and ends at the clicked point. |
+| **Split here** | The current session becomes **MSM (1)**, covering the first 100 seconds. Sufni creates **MSM (2)** for the rest. Both use the same recording. |
+
+**Trim → Undo trim** restores the previous start and end times. If you trim both ends, you can undo only the second cut. After **Split here**, you can’t undo the split or any trim you made before it.
+
+To revisit the shaded **100–160 s** section while keeping the full ride in the same session, choose **Analysis → Save current selection**.
 
 ## Narrow the range by terrain
 

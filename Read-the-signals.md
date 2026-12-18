@@ -33,6 +33,8 @@ A point at 100 mm can be a short movement from 90 to 100 mm or a long movement f
 
 **Zoom changes what you see. Selecting a range changes what Sufni calculates.** If the numbers below the traces still describe the whole ride, look for the shaded selection. A plain click on the plot can clear it.
 
+Use **Trim** to save a new start or end for the session. The original recording stays intact. [See which part each command keeps and what you can undo](https://github.com/MoridinBG/Sufni.app/wiki/Sections-and-terrain#trim-or-split-a-session).
+
 ## Read the motion sensors
 
 An **IMU** measures acceleration and rotation. These rows depend on which sensors the DAQ recorded.
