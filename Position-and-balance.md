@@ -13,6 +13,8 @@ Use **Position/velocity** to ask where in the stroke the suspension moved quickl
 
 For example, a point at **60% and +2,000 mm/s** means the wheel was 60% into its travel and compressing at 2 m/s. It does not tell you how far that stroke started from extension or which second it happened in.
 
+**How did a short stroke reach 90% travel?** Follow the compression path back to its left edge. A stroke from **20% to 90%** used 70% of full travel. One from **70% to 90%** used just 20%. Check [Travel](https://github.com/MoridinBG/Sufni.app/wiki/Read-the-signals#follow-one-hit) for an earlier hit that left little time to recover.
+
 ![Position and velocity heatmap with a dense mid-travel region and independent percentage scales](https://raw.githubusercontent.com/wiki/MoridinBG/Sufni.app/images/heatmap.png)
 
 1. Switch to **Heatmap** to group samples into cells of position and velocity.
@@ -20,7 +22,7 @@ For example, a point at **60% and +2,000 mm/s** means the wheel was 60% into its
 3. Use **Front %** to read the blue scale.
 4. Use **Rear %** to read the warm scale. The scales have different maxima. Switch to one side to judge its distribution without overlap.
 
-A bright patch means frequent occupancy. For the number of events use **Strokes**. For the order in which the events happened go back to **Travel**.
+**Does a bright patch near zero speed mean the suspension got stuck?** Every stroke slows as it changes direction. Use **Strokes** to count deep compressions, then check **Travel**. If the wheel stayed deep through several hits, look for [incomplete recovery between bumps](https://github.com/MoridinBG/Sufni.app/wiki/Suspension-analysis#strokes).
 
 ## Balance
 
@@ -31,6 +33,8 @@ A bright patch means frequent occupancy. For the number of events use **Strokes*
 3. **Compression balance** is on the left. Each dot represents one stroke at one end. The vertical axis is peak speed in mm/s. The blue and green dots are independent sets of strokes. Two adjacent dots need not come from the same bump.
 4. **Rebound balance** is on the right. Speed is shown as a positive magnitude. In this selection the blue line rises faster than the green line. As strokes reach deeper travel, the fitted front rebound speed increases more sharply than the rear.
 5. **Δ** compares the slopes of the front and rear lines. **MSD** summarizes their signed separation. Use the points to see how much evidence supports those lines.
+
+**Can the lines match and the bike still feel harsh?** Yes. Both ends could be using very little travel on rough ground, or both could be slow to recover. Check [travel use](https://github.com/MoridinBG/Sufni.app/wiki/Suspension-analysis#spring-rate) and [recovery between hits](https://github.com/MoridinBG/Sufni.app/wiki/Suspension-analysis#strokes) at each end before trying to bring the lines closer together.
 
 ### Which horizontal axis should I use?
 
@@ -46,7 +50,9 @@ A bright patch means frequent occupancy. For the number of events use **Strokes*
 
 In **Zenith** and **Travel**, Sufni fits a straight line to each end. **Δ** is the front slope minus the rear slope, divided by the greater absolute slope, expressed as a percentage. A positive value means the front slope is greater. **MSD** is the mean front-minus-rear difference between the fitted speeds at the two sets of ordered stroke positions, scaled to the highest peak speed shown. The calculation pairs the ordered predictions up to the shorter list.
 
-The screenshot has a **+48.5% rebound slope difference** but **+6.0% MSD**. The trends diverge toward deeper positions even though their average separation is smaller. This does not mean the fork rebounded 48.5% faster at every point. Check where both colors have plenty of strokes, then repeat with a similar section and the same modes.
+The screenshot has a **+48.5% rebound slope difference** but **+6.0% MSD**. The trends diverge toward deeper positions even though their average separation is smaller. This does not mean the fork rebounded 48.5% faster at every point. Check where both colors have plenty of strokes. Switch from **Zenith** to **Travel** to see whether the gap persists for strokes of similar length.
+
+**Why check the rear after changing the fork?** Holding the front higher under braking can change how much weight each wheel carries. Compare both ends through the same corners on your next run. Did the fork dive less? Did the rear still follow the bumps?
 
 ### If the chart is empty
 
